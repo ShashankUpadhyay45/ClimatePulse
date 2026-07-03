@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "buildCommand": "echo 'No build required for static frontend'",
+  "outputDirectory": "frontend",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ]
+}
