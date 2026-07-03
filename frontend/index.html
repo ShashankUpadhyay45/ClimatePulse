@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClimatePulse • Weather</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#ffffff" />
+</head>
+<body class="theme-light">
+
+<header class="topbar flat">
+  <div class="brand" style="display:flex; align-items:center; gap:8px;"><img src="icon.svg" width="32" height="32" alt="Logo"> ClimatePulse</div>
+  <nav class="nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="compare.html">Compare</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="right-controls">
+    <button id="settingsBtn" class="btn small">⚙️</button>
+  </div>
+</header>
+
+<!-- Settings -->
+<div id="settingsPanel" class="settings hidden">
+  <h3>Settings</h3>
+  <label class="set-row">
+    <span>Temperature</span>
+    <select id="unitSelect">
+      <option value="c">Celsius (°C)</option>
+      <option value="f">Fahrenheit (°F)</option>
+    </select>
+  </label>
+  <label class="set-row">
+    <span>Theme</span>
+    <select id="themeSelect">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+  <button id="closeSettings" class="btn full">Close</button>
+</div>
+
+<main class="container page">
+  <!-- Search -->
+  <section class="card flat search-card">
+    <div class="search">
+      <input id="cityInput" type="text" placeholder="Search city (e.g., Delhi)" autocomplete="off" />
+      <button id="searchBtn" class="btn">Search</button>
+      <button id="useGPS" class="btn btn-outline">📍 Use GPS</button>
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+  </section>
+
+  <!-- Saved Locations (Merged Favorites) -->
+  <section class="card flat">
+    <h3>Saved Locations</h3>
+    <div id="favList" class="fav-grid">
+      <div class="muted">Loading favorites...</div>
+    </div>
+  </section>
+
+  <!-- Current Dashboard -->
+  <section id="currentCard">
+    <div class="dashboard-grid">
+      <!-- Main Temp -->
+      <div class="card flat current-main-card">
+        <div class="current-main">
+          <div id="currentIcon" class="wx-svg"></div>
+          <div>
+            <h1 id="currentTemp">—°C</h1>
+            <p id="currentCity" class="muted">Search a city to begin</p>
+            <p id="currentDesc" class="muted"></p>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="saveFav" class="btn btn-outline" disabled>Add to Favorites</button>
+        </div>
+      </div>
+      
+      <!-- Metrics -->
+      <div class="card flat metric-card">
+        <div class="metric-label">Real Feel</div>
+        <div class="metric-value" id="feelsLike">—</div>
+      </div>
+      <div class="card flat metric-card">
+        <div class="metric-label">Humidity</div>
+        <div class="metric-value" id="humidity">—</div>
+      </div>
+      <div class="card flat metric-card">
+        <div class="metric-label">Wind Speed</div>
+        <div class="metric-value" id="wind">—</div>
+      </div>
+      <div class="card flat metric-card">
+        <div class="metric-label">UV Index</div>
+        <div class="metric-value" id="uvIndex">—</div>
+      </div>
+      <div class="card flat metric-card">
+        <div class="metric-label">Sunrise</div>
+        <div class="metric-value" id="sunrise">—</div>
+      </div>
+      <div class="card flat metric-card">
+        <div class="metric-label">Sunset</div>
+        <div class="metric-value" id="sunset">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card flat">
+    <h3>Next 24 Hours — Temperature</h3>
+    <div style="position: relative; height: 260px; width: 100%;">
+      <canvas id="hourlyTempChart"></canvas>
+    </div>
+  </section>
+
+  <section class="card flat">
+    <h3>Next 24 Hours — Precipitation Probability</h3>
+    <div style="position: relative; height: 260px; width: 100%;">
+      <canvas id="hourlyRainChart"></canvas>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="loader" class="loader hidden"><div class="spinner"></div></div>
+<footer class="foot">Powered by Open-Meteo</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

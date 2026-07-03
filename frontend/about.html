@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClimatePulse • About</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="theme-color" content="#ffffff" />
+</head>
+<body class="theme-light">
+
+<header class="topbar flat">
+  <div class="brand" style="display:flex; align-items:center; gap:8px;"><img src="icon.svg" width="32" height="32" alt="Logo"> ClimatePulse</div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="compare.html">Compare</a>
+    <a href="about.html" class="active">About</a>
+  </nav>
+  <div class="right-controls">
+    <button id="settingsBtn" class="btn small">⚙️</button>
+  </div>
+</header>
+
+<!-- Settings -->
+<div id="settingsPanel" class="settings hidden">
+  <h3>Settings</h3>
+  <label class="set-row">
+    <span>Temperature</span>
+    <select id="unitSelect">
+      <option value="c">Celsius (°C)</option>
+      <option value="f">Fahrenheit (°F)</option>
+    </select>
+  </label>
+  <label class="set-row">
+    <span>Theme</span>
+    <select id="themeSelect">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+  <button id="closeSettings" class="btn full">Close</button>
+</div>
+
+<main class="container page">
+  <section class="card flat">
+    <h2>About ClimatePulse</h2>
+    <p style="color: var(--text); line-height: 1.6; margin-top: 8px;">
+      ClimatePulse is a modern, high-performance weather application built to provide accurate and beautiful meteorological data. It utilizes <strong>Open-Meteo</strong> for real-time forecasting, <strong>Chart.js</strong> for interactive data visualization, and a <strong>FastAPI / SQLite</strong> backend for robust city caching and favorites management.
+    </p>
+  </section>
+
+  <section class="card flat">
+    <h2>Privacy Policy</h2>
+    <p style="color: var(--text); line-height: 1.6; margin-top: 8px;">
+      Your privacy is our priority. ClimatePulse processes your search queries strictly for providing weather data. If you choose to use the "Use GPS" feature, your browser coordinates are used solely to fetch your local weather and are never permanently stored, tracked, or sold to third parties. Your favorites and preferences are stored locally and synced securely with your personal database.
+    </p>
+  </section>
+
+  <section class="card flat">
+    <h2>Contact & Support</h2>
+    <p style="color: var(--text); line-height: 1.6; margin-top: 8px; margin-bottom: 16px;">
+      Have questions, feedback, or need support? Reach out using any of the channels below.
+    </p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="mailto:shashank.upadhyay@example.com" class="btn">📧 Email Us</a>
+      <a href="https://github.com/ShashankUpadhyay45" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🌐 GitHub</a>
+      <a href="https://www.linkedin.com/in/shashank-upadhyay-a937a5322" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💼 LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<footer class="foot">Powered by Open-Meteo</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

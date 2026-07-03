@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClimatePulse • Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+<header class="topbar flat">
+  <div class="brand" style="display:flex; align-items:center; gap:8px;"><img src="icon.svg" width="32" height="32" alt="Logo"> ClimatePulse</div>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="forecast.html" class="active">Forecast</a>
+    <a href="compare.html">Compare</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="right-controls">
+    <button id="settingsBtn" class="btn small">⚙️</button>
+  </div>
+</header>
+
+<div id="settingsPanel" class="settings hidden">
+  <h3>Settings</h3>
+  <label class="set-row"><span>Temperature</span>
+    <select id="unitSelect"><option value="c">Celsius</option><option value="f">Fahrenheit</option></select>
+  </label>
+  <label class="set-row"><span>Theme</span>
+    <select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option></select>
+  </label>
+  <button id="closeSettings" class="btn full">Close</button>
+</div>
+
+<main class="container page">
+  <section class="card flat">
+    <h2 id="fcCity">Select a city on Home</h2>
+    <div id="days" class="days"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div id="loader" class="loader hidden"><div class="spinner"></div></div>
+<footer class="foot">Powered by Open-Meteo</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
+
