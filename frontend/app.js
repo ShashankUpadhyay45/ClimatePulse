@@ -33,14 +33,15 @@ async function fetchWeather(lat,lon){
   const key=`wx_${lat}_${lon}`; const c=cacheGet(key); if(c) return c;
   Loader.show();
   try{
-    const r = await fetch(`https://climatepulse-api.onrender.com/weather?lat=${lat}&lon=${lon}`);
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&models=best_match&current_weather=true&hourly=temperature_2m,weathercode,apparent_temperature,precipitation_probability,relativehumidity_2m,windspeed_10m&daily=temperature_2m_max,temperature_2m_min,weathercode,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=10`;
+    const r = await fetch(url);
     if(!r.ok) throw new Error("Weather fetch failed");
     const j = await r.json(); cacheSet(key,j); return j;
   } finally { Loader.hide(); }
 }
 async function reverseGeocode(lat,lon){
   try{
-    const r=await fetch(`https://climatepulse-api.onrender.com/reverse?lat=${lat}&lon=${lon}`);
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&language=en`);
     const j=await r.json(); return j.results?.[0]?.name || "Your Location";
   }catch{return "Your Location"}
 }
