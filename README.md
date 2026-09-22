@@ -2,6 +2,8 @@
 
 A modern, high-performance weather application built to provide accurate and beautiful meteorological data. Features a premium glassmorphism UI, interactive Chart.js visualizations, and a robust FastAPI backend.
 
+### 🔴 [Live Demo (Vercel)](https://climate-pulse-chi.vercel.app)
+*(Backend API hosted on [Render](https://climatepulse-api.onrender.com/docs))*
 ## 🚀 Architecture
 - **Frontend**: Vanilla JS, HTML, CSS (Glassmorphism & Depth design)
 - **Backend**: Python 3.11, FastAPI, SQLAlchemy, SQLite
